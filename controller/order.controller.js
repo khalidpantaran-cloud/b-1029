@@ -50,8 +50,21 @@ const updateOrderStatus = async (req, res) => {
   }
 }
 
+// Get orders for the authenticated user
+const getUserOrders = async (req, res) => {
+  try {
+    const userEmail = req.user.email; // Get email from authenticated user
+    const orders = await Order.find({ email: userEmail }).sort({ createdAt: -1 });
+    res.json(orders);
+  } catch (err) {
+    console.error('Error fetching user orders:', err);
+    res.status(500).json({ error: 'Failed to fetch user orders' });
+  }
+}
+
 module.exports = {
     createCheckout,
     getAllOrder,
-    updateOrderStatus
+    updateOrderStatus,
+    getUserOrders
 }

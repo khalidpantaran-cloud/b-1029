@@ -10,7 +10,9 @@ const upload = require("../middleware/upload.middleware");
 
 const router = express.Router();
 
-router.get("/", authenticate, getProducts);
+// GET products should be public (anyone can view products)
+router.get("/", getProducts);
+// POST, PUT, DELETE require Admin authentication
 router.post("/", authenticate, authorizeRoles("Admin"), upload.single("image"), createProduct);
 router.put("/:id", authenticate, authorizeRoles("Admin"), upload.single("image"), updateProduct);
 router.delete("/:id", authenticate, authorizeRoles("Admin"), deleteProduct);
